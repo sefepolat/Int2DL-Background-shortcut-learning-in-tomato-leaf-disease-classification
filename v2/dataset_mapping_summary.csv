@@ -1,0 +1,9 @@
+ID,Class,PV Train,PV Val,PV Test,PlantDoc (All),PlantDoc (Test),PlantDoc Folder
+0,Bacterial_spot,245,53,52,110,9,Tomato leaf bacterial spot
+1,Early_blight,245,53,52,88,9,Tomato Early blight leaf
+2,Late_blight,245,52,53,111,10,Tomato leaf late blight
+3,Leaf_Mold,245,52,53,91,6,Tomato mold leaf
+4,Septoria_leaf_spot,245,52,53,151,11,Tomato Septoria leaf spot
+5,Yellow_Leaf_Curl_Virus,245,53,52,76,6,Tomato leaf yellow virus
+6,Mosaic_virus,245,52,53,54,10,Tomato leaf mosaic virus
+7,Healthy,245,53,52,63,8,Tomato leaf

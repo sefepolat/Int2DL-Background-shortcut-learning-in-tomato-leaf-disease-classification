@@ -1,0 +1,5 @@
+Model,CBAM,Bg-Aug,CBAM alpha,PV Orig Acc (%),PV LeafOnly Acc (%),PV BgNoShape Acc (%),PV BgNoShape ROC-AUC,PlantDoc Acc (%),PlantDoc F1 (%),PlantDoc ROC-AUC,Leaf Focus Ratio (%),Deletion AUC
+M1: Baseline,No,No,-,98.57,60.71,17.38,0.7551,26.08,17.38,0.6635,59.4 +/- 10.5,0.3935
+M2: Bg-Aug only,No,Yes,-,97.86,94.05,18.81,0.5789,34.01,22.49,0.7419,73.4 +/- 11.0,0.2705
+M3: CBAM only,Yes,No,0.275,99.05,50.95,17.38,0.6718,29.3,19.05,0.6788,61.3 +/- 10.8,0.4225
+M4: CBAM + Bg-Aug,Yes,Yes,0.273,97.62,95.95,17.14,0.6079,35.08,25.95,0.7034,73.1 +/- 10.8,0.2623

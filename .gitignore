@@ -1,0 +1,40 @@
+# Datasets and local outputs (downloaded automatically in Colab)
+dl_project_data/
+project_outputs/
+
+# Large model checkpoints (keep on Google Drive or GitHub Releases)
+checkpoints/
+*.pt
+*.pth
+
+# Python & Jupyter cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Agent / editor metadata (never commit)
+.agents/
+skills-lock.json
+.idea/
+.vscode/
+
+# OS & Microsoft Office files (exclude report & presentation from repo)
+.DS_Store
+Thumbs.db
+*.docx
+*.pptx
+*.pdf
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# Internal draft notes, root-level v1 files, and old un-executed notebook filename
+/PROJE_ONERISI_VE_REHBER.md
+/DL_Project_ShortcutLearning_CBAM_XAI.ipynb
+/DL_Project_ShortcutLearning_CBAM_XAI_v2.ipynb
+/figures/
+/master_results_2x2_xai.csv
+/eval_all_conditions.csv
+/dataset_mapping_summary.csv
