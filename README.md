@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sefepolat/Int2DL-leaf-disease-shortcut-learning-xai/blob/main/v3/Int2DL_leaf_disease_shortcut_learning_xai_v3.ipynb)
 
-Course project for **Introduction to Deep Learning** by Süleyman Efe Polat (152120221169).
+Course project for **Introduction to Deep Learning** by Süleyman Efe Polat (152120221169), Server Ahıskalı (152120231118), and Ata Özkan (152120221102).
 
 CNNs trained on lab-collected PlantVillage images routinely reach 98–99% accuracy yet drop sharply on field photographs because studio surfaces, lighting, and shadows correlate with class labels. This project tests whether spatial attention (CBAM), organic background replacement, or both actually remove that shortcut, using a **3-seed 2x2 factorial ablation** (12 models total) on 8 tomato classes, unseen field evaluation on PlantDoc (744 images), and baseline-calibrated Grad-CAM explainability.
 
