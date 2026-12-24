@@ -1,6 +1,6 @@
 # Background Shortcut Learning in Tomato Leaf Disease Classification
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/18WCAo7CgJ98Rs7MVHlgZdEjDHo0RDbkW)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/18WCAo7CgJ98Rs7MVHlgZdEjDHo0RDbkW?usp=sharing)
 
 Course project for **Introduction to Deep Learning** by Süleyman Efe Polat (152120221169), Server Ahıskalı (152120231118), and Ata Özkan (152120221102).
 
