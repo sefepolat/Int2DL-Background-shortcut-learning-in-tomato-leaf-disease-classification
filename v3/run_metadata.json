@@ -1,0 +1,13 @@
+{
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "epochs": 16,
+  "gpu": "Tesla T4",
+  "total_train_minutes": 50.96,
+  "wall_minutes": 51.05,
+  "mean_leaf_area_pct": 38.55,
+  "std_leaf_area_pct": 12.07
+}
