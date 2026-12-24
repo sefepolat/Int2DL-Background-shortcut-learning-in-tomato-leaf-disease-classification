@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="acik">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaprak Lab · Yapay zekâ yaprağa mı bakıyor?</title>
+<meta name="claude:search" content="Domates yaprağı hastalığı tanıyan yapay zekâ modellerinin arka plandan kopya çekip çekmediğini canlı gösteren sunum uygulaması. Yaprak seçilir, zemini değiştirilir ya da yaprak silinir; normal model ile arka planı değiştirilerek eğitilen modelin tahminleri yan yana görülür. Sonuçlar 3 tekrarlı deneyin tablolarından okunur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M5 27C5 13 13 5 27 5c0 14-8 22-22 22z%22 fill=%22%231f8a4c%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="ust">
+  <div class="ust-ic">
+    <a class="marka" href="#sorun" aria-label="Yaprak Lab ana sayfa"><i></i><span>Yaprak Lab</span></a>
+    <nav class="sekmeler" id="nav" aria-label="Bölümler">
+      <a href="#sorun" data-v="sorun"><b>1</b>Sorun</a>
+      <a href="#dene" data-v="dene"><b>2</b>Dene</a>
+      <a href="#bulgular" data-v="bulgular"><b>3</b>Ne bulduk?</a>
+      <a href="#hakkinda" data-v="hakkinda" class="ince">Proje hakkında</a>
+    </nav>
+    <div class="ust-sag">
+      <button class="ikon-tus" id="tTema" aria-label="Koyu / açık tema" title="Koyu / açık tema"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="tus kucuk" id="tSunum" aria-pressed="false" title="Yazıları büyütür; ← → tuşlarıyla bölümler arasında gezilir"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3z M8 20h8 M12 16v4"/></svg>Sunum modu</button>
+    </div>
+  </div>
+</header>
+
+<div class="uyari" id="uyari" hidden></div>
+
+<main>
+  <!-- ======================= 1. SORUN ======================= -->
+  <section class="bolum" id="v-sorun">
+    <div class="giris">
+      <p class="ust-baslik">Introduction to Deep Learning · Dönem projesi</p>
+      <h1>Yapay zekâ hastalığı mı görüyor,<br>yoksa arka planı mı?</h1>
+      <p class="buyuk">Laboratuvar fotoğraflarıyla eğitilen yaprak hastalığı modelleri <b id="sLab">%99</b> doğruluk alıyor. Ama aynı modeller gerçek tarla fotoğraflarında <b id="sTarla">%28</b>'e düşüyor. Sebebini aşağıda canlı görebilirsiniz.</p>
+    </div>
+
+    <article class="vitrin kart" id="vitrin" aria-live="polite">
+      <div class="vitrin-bekle" id="vBekle"><span class="donen"></span>Modeller en iyi örneği seçiyor…</div>
+      <div class="vitrin-ic" id="vIc" hidden>
+        <figure>
+          <div class="foto"><img id="vOnce" alt="Yaprağın laboratuvardaki hâli"></div>
+          <figcaption>Laboratuvardaki hâli</figcaption>
+          <div class="cevap" id="vCevap1"></div>
+        </figure>
+        <div class="vitrin-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg><small>sadece zemin<br>değişti</small></div>
+        <figure>
+          <div class="foto"><img id="vSonra" alt="Aynı yaprak, farklı bir zeminde"></div>
+          <figcaption>Aynı yaprak, farklı zemin</figcaption>
+          <div class="cevap" id="vCevap2"></div>
+        </figure>
+        <div class="vitrin-metin">
+          <p class="vurgu" id="vMetin"></p>
+          <p class="ikincil" id="vMetin2"></p>
+          <div class="tuslar">
+            <a class="tus ana" href="#dene" id="vDene">Kendin dene <svg viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></a>
+            <a class="tus" href="#bulgular">Ne bulduk?</a>
+          </div>
+          <p class="kaynak" id="vKaynak"></p>
+        </div>
+      </div>
+    </article>
+
+    <ol class="adimlar">
+      <li><b>1</b><span><strong>Bir yaprak seç</strong>Laboratuvar ya da tarla fotoğrafı, istersen kendi fotoğrafın.</span></li>
+      <li><b>2</b><span><strong>Bir şeyi değiştir</strong>Zemini değiştir, yaprağı sil ya da fotoğrafı karart.</span></li>
+      <li><b>3</b><span><strong>Modellerin cevabına bak</strong>Fikrini değiştiren model, kararını yaprağa bakarak vermiyor demektir.</span></li>
+    </ol>
+  </section>
+
+  <!-- ======================= 2. DENE ======================= -->
+  <section class="bolum" id="v-dene">
+    <div class="dene">
+      <aside class="kontrol">
+        <div class="kart adim">
+          <h2><b>1</b>Bir yaprak seç</h2>
+          <div class="segment" id="kaynakSek" role="group" aria-label="Fotoğraf türü">
+            <button data-s="lab" aria-pressed="true">Laboratuvar</button><button data-s="tarla" aria-pressed="false">Tarla</button>
+          </div>
+          <p class="not" id="kaynakNot"></p>
+          <div class="galeri" id="galeri"></div>
+          <div class="yukle">
+            <label class="tus kucuk" for="dosya"><svg viewBox="0 0 24 24"><path d="M12 16V4 M7 9l5-5 5 5 M4 20h16"/></svg>Fotoğraf yükle</label>
+            <input type="file" id="dosya" accept="image/*" hidden>
+            <button class="tus kucuk" id="tKamera"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></svg>Kamera</button>
+          </div>
+        </div>
+
+        <div class="kart adim">
+          <h2><b>2</b>Bir şeyi değiştir</h2>
+          <div class="secenekler" id="testler" role="radiogroup" aria-label="Değişiklik"></div>
+        </div>
+      </aside>
+
+      <div class="sonuc">
+        <div class="sonuc-bas">
+          <h2><b>3</b>Modeller ne diyor?</h2>
+          <label class="anahtar" title="Isı haritası: modelin kararını verirken en çok baktığı yerler parlar">
+            <input type="checkbox" id="isiAc"><span></span>Model nereye bakıyor?
+          </label>
+        </div>
+
+        <div class="oncesonra kart">
+          <figure><div class="foto"><img id="dOnce" alt="Değişiklikten önce"></div><figcaption>Önce</figcaption></figure>
+          <div class="os-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></div>
+          <figure><div class="foto"><img id="dSonra" alt="Değişiklikten sonra"></div><figcaption id="dSonraAd">Sonra</figcaption></figure>
+          <p class="os-metin" id="dAciklama"></p>
+        </div>
+
+        <div class="modeller" id="anaModeller"></div>
+
+        <button class="tus genis" id="tDiger" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><span>Diğer denemeleri göster: dikkat modüllü 2 model</span></button>
+        <div id="digerKutu" hidden>
+          <p class="not">Bu iki modele "dikkat modülü" (CBAM) eklendi. Fikir şuydu: model nereye bakacağını kendisi öğrenirse arka plandan kopya çekmez. Projede bunun işe yaramadığını gösterdik.</p>
+          <div class="modeller" id="digerModeller"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 3. NE BULDUK ======================= -->
+  <section class="bolum" id="v-bulgular">
+    <div class="giris dar">
+      <h1>Ne bulduk?</h1>
+      <p class="buyuk" id="bGiris">Her model 3 kez sıfırdan eğitildi. Aşağıdaki değerler 3 tekrarın ortalamasıdır ve projenin değerlendirme dosyalarından okunur.</p>
+    </div>
+    <div class="bulgular" id="bulgular"></div>
+    <aside class="durust kart" id="durust"></aside>
+
+    <details class="teknik kart" id="teknik">
+      <summary>Tüm sayılar <small>teknik tablo, eğitim eğrileri ve ısı haritası ölçümleri</small></summary>
+      <div class="teknik-ic">
+        <div class="tablo-bas">
+          <h3>Test koşullarına göre dört model</h3>
+          <div class="segment" id="metrik" role="group" aria-label="Ölçüt"></div>
+        </div>
+        <div class="kaydir"><table id="tablo"></table></div>
+        <p class="not">Değerler 3 tekrarın ortalaması, altındaki küçük sayı standart sapmadır. ● sütundaki en iyi değer. "Yaprak kapalı" ve "Sadece zemin" sütunlarında düşük değer iyidir.</p>
+        <div class="iki">
+          <div><h3 id="egriBaslik">Eğitim boyunca doğrulama başarısı</h3><svg id="egri" class="grafik" role="img" aria-label="Eğitim eğrileri"></svg><div class="lejant" id="egriLejant"></div></div>
+          <div><h3>Isı haritası ölçümleri</h3><div id="xai"></div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ======================= HAKKINDA ======================= -->
+  <section class="bolum" id="v-hakkinda">
+    <div class="giris dar">
+      <h1>Proje hakkında</h1>
+      <p class="buyuk">Domates yaprağı fotoğraflarından 8 hastalığı tanıyan modellerin, kararlarını gerçekten yaprağa bakarak mı yoksa fotoğrafın arka planından kopya çekerek mi verdiğini ölçtük; kopyayı neyin engellediğini araştırdık.</p>
+    </div>
+    <div class="hak">
+      <div class="kart">
+        <h3>Ne yaptık?</h3>
+        <ol class="liste">
+          <li><b>Kopyayı ölçtük.</b> Aynı fotoğrafın zeminini değiştirip, yaprağı silip modellerin nasıl tepki verdiğine baktık; hiç görmedikleri tarla fotoğraflarında test ettik.</li>
+          <li><b>İki çözüm denedik.</b> Modele bir "dikkat modülü" eklemek ve eğitimde yaprakların zeminini rastgele değiştirmek. İkisinin birlikte kullanıldığı modelle birlikte 4 model.</li>
+          <li><b>Her şeyi 3 kez tekrarladık.</b> Her model 3 farklı başlangıçla eğitildi, sonuçların şans eseri olmadığını gösterdik.</li>
+        </ol>
+      </div>
+      <div class="kart"><h3>Dört model</h3><div id="modelListe"></div></div>
+      <div class="kart">
+        <h3>Sözlük</h3>
+        <dl class="sozluk" id="sozluk"></dl>
+      </div>
+      <div class="kart">
+        <h3>Sayılar nereden geliyor?</h3>
+        <div id="kaynaklar"></div>
+      </div>
+      <div class="kart">
+        <h3>Ekip</h3>
+        <ul class="ekip"><li>Süleyman Efe Polat<span>152120221169</span></li><li>Server Ahıskalı<span>152120231118</span></li><li>Ata Özkan<span>152120221102</span></li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dKamera" class="pencere">
+  <div class="pencere-bas"><h3>Kamera</h3><button class="ikon-tus" data-kapat aria-label="Kapat">×</button></div>
+  <video id="video" autoplay playsinline muted></video>
+  <p class="not" id="kameraNot">Yaprağı kadrajın ortasına alın.</p>
+  <button class="tus ana genis" id="tCek">Fotoğraf çek</button>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

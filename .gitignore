@@ -42,6 +42,3 @@ Thumbs.db
 /master_results_2x2_xai.csv
 /eval_all_conditions.csv
 /dataset_mapping_summary.csv
-
-# Local web demo folder (remove this line if you also want to push v3/uygulama/)
-/v3/uygulama/

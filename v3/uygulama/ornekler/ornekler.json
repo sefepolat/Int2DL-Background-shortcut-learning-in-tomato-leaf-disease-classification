@@ -1,0 +1,338 @@
+[
+ {
+  "id": "lab_saglikli_1",
+  "kaynak": "lab",
+  "sinif": 7,
+  "dosya": "lab/lab_saglikli_1.jpg",
+  "maske": "lab/lab_saglikli_1_maske.png"
+ },
+ {
+  "id": "lab_septorya_1",
+  "kaynak": "lab",
+  "sinif": 4,
+  "dosya": "lab/lab_septorya_1.jpg",
+  "maske": "lab/lab_septorya_1_maske.png"
+ },
+ {
+  "id": "lab_kuf_1",
+  "kaynak": "lab",
+  "sinif": 3,
+  "dosya": "lab/lab_kuf_1.jpg",
+  "maske": "lab/lab_kuf_1_maske.png"
+ },
+ {
+  "id": "lab_saglikli_2",
+  "kaynak": "lab",
+  "sinif": 7,
+  "dosya": "lab/lab_saglikli_2.jpg",
+  "maske": "lab/lab_saglikli_2_maske.png"
+ },
+ {
+  "id": "lab_erken_1",
+  "kaynak": "lab",
+  "sinif": 1,
+  "dosya": "lab/lab_erken_1.jpg",
+  "maske": "lab/lab_erken_1_maske.png"
+ },
+ {
+  "id": "lab_bakteriyel_1",
+  "kaynak": "lab",
+  "sinif": 0,
+  "dosya": "lab/lab_bakteriyel_1.jpg",
+  "maske": "lab/lab_bakteriyel_1_maske.png"
+ },
+ {
+  "id": "lab_bakteriyel_2",
+  "kaynak": "lab",
+  "sinif": 0,
+  "dosya": "lab/lab_bakteriyel_2.jpg",
+  "maske": "lab/lab_bakteriyel_2_maske.png"
+ },
+ {
+  "id": "lab_gec_1",
+  "kaynak": "lab",
+  "sinif": 2,
+  "dosya": "lab/lab_gec_1.jpg",
+  "maske": "lab/lab_gec_1_maske.png"
+ },
+ {
+  "id": "lab_gec_2",
+  "kaynak": "lab",
+  "sinif": 2,
+  "dosya": "lab/lab_gec_2.jpg",
+  "maske": "lab/lab_gec_2_maske.png"
+ },
+ {
+  "id": "lab_bakteriyel_3",
+  "kaynak": "lab",
+  "sinif": 0,
+  "dosya": "lab/lab_bakteriyel_3.jpg",
+  "maske": "lab/lab_bakteriyel_3_maske.png"
+ },
+ {
+  "id": "lab_kuf_2",
+  "kaynak": "lab",
+  "sinif": 3,
+  "dosya": "lab/lab_kuf_2.jpg",
+  "maske": "lab/lab_kuf_2_maske.png"
+ },
+ {
+  "id": "lab_mozaik_1",
+  "kaynak": "lab",
+  "sinif": 6,
+  "dosya": "lab/lab_mozaik_1.jpg",
+  "maske": "lab/lab_mozaik_1_maske.png"
+ },
+ {
+  "id": "lab_gec_3",
+  "kaynak": "lab",
+  "sinif": 2,
+  "dosya": "lab/lab_gec_3.jpg",
+  "maske": "lab/lab_gec_3_maske.png"
+ },
+ {
+  "id": "lab_saglikli_3",
+  "kaynak": "lab",
+  "sinif": 7,
+  "dosya": "lab/lab_saglikli_3.jpg",
+  "maske": "lab/lab_saglikli_3_maske.png"
+ },
+ {
+  "id": "lab_mozaik_2",
+  "kaynak": "lab",
+  "sinif": 6,
+  "dosya": "lab/lab_mozaik_2.jpg",
+  "maske": "lab/lab_mozaik_2_maske.png"
+ },
+ {
+  "id": "lab_sari_1",
+  "kaynak": "lab",
+  "sinif": 5,
+  "dosya": "lab/lab_sari_1.jpg",
+  "maske": "lab/lab_sari_1_maske.png"
+ },
+ {
+  "id": "lab_sari_2",
+  "kaynak": "lab",
+  "sinif": 5,
+  "dosya": "lab/lab_sari_2.jpg",
+  "maske": "lab/lab_sari_2_maske.png"
+ },
+ {
+  "id": "lab_sari_3",
+  "kaynak": "lab",
+  "sinif": 5,
+  "dosya": "lab/lab_sari_3.jpg",
+  "maske": "lab/lab_sari_3_maske.png"
+ },
+ {
+  "id": "lab_kuf_3",
+  "kaynak": "lab",
+  "sinif": 3,
+  "dosya": "lab/lab_kuf_3.jpg",
+  "maske": "lab/lab_kuf_3_maske.png"
+ },
+ {
+  "id": "lab_erken_2",
+  "kaynak": "lab",
+  "sinif": 1,
+  "dosya": "lab/lab_erken_2.jpg",
+  "maske": "lab/lab_erken_2_maske.png"
+ },
+ {
+  "id": "lab_septorya_2",
+  "kaynak": "lab",
+  "sinif": 4,
+  "dosya": "lab/lab_septorya_2.jpg",
+  "maske": "lab/lab_septorya_2_maske.png"
+ },
+ {
+  "id": "lab_mozaik_3",
+  "kaynak": "lab",
+  "sinif": 6,
+  "dosya": "lab/lab_mozaik_3.jpg",
+  "maske": "lab/lab_mozaik_3_maske.png"
+ },
+ {
+  "id": "lab_septorya_3",
+  "kaynak": "lab",
+  "sinif": 4,
+  "dosya": "lab/lab_septorya_3.jpg",
+  "maske": "lab/lab_septorya_3_maske.png"
+ },
+ {
+  "id": "lab_erken_3",
+  "kaynak": "lab",
+  "sinif": 1,
+  "dosya": "lab/lab_erken_3.jpg",
+  "maske": "lab/lab_erken_3_maske.png"
+ },
+ {
+  "id": "tarla_bakteriyel_1",
+  "kaynak": "tarla",
+  "sinif": 0,
+  "dosya": "tarla/tarla_bakteriyel_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_bakteriyel_2",
+  "kaynak": "tarla",
+  "sinif": 0,
+  "dosya": "tarla/tarla_bakteriyel_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_bakteriyel_3",
+  "kaynak": "tarla",
+  "sinif": 0,
+  "dosya": "tarla/tarla_bakteriyel_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_erken_1",
+  "kaynak": "tarla",
+  "sinif": 1,
+  "dosya": "tarla/tarla_erken_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_erken_2",
+  "kaynak": "tarla",
+  "sinif": 1,
+  "dosya": "tarla/tarla_erken_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_erken_3",
+  "kaynak": "tarla",
+  "sinif": 1,
+  "dosya": "tarla/tarla_erken_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_gec_1",
+  "kaynak": "tarla",
+  "sinif": 2,
+  "dosya": "tarla/tarla_gec_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_gec_2",
+  "kaynak": "tarla",
+  "sinif": 2,
+  "dosya": "tarla/tarla_gec_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_gec_3",
+  "kaynak": "tarla",
+  "sinif": 2,
+  "dosya": "tarla/tarla_gec_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_kuf_1",
+  "kaynak": "tarla",
+  "sinif": 3,
+  "dosya": "tarla/tarla_kuf_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_kuf_2",
+  "kaynak": "tarla",
+  "sinif": 3,
+  "dosya": "tarla/tarla_kuf_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_kuf_3",
+  "kaynak": "tarla",
+  "sinif": 3,
+  "dosya": "tarla/tarla_kuf_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_septorya_1",
+  "kaynak": "tarla",
+  "sinif": 4,
+  "dosya": "tarla/tarla_septorya_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_septorya_2",
+  "kaynak": "tarla",
+  "sinif": 4,
+  "dosya": "tarla/tarla_septorya_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_septorya_3",
+  "kaynak": "tarla",
+  "sinif": 4,
+  "dosya": "tarla/tarla_septorya_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_sari_1",
+  "kaynak": "tarla",
+  "sinif": 5,
+  "dosya": "tarla/tarla_sari_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_sari_2",
+  "kaynak": "tarla",
+  "sinif": 5,
+  "dosya": "tarla/tarla_sari_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_sari_3",
+  "kaynak": "tarla",
+  "sinif": 5,
+  "dosya": "tarla/tarla_sari_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_mozaik_1",
+  "kaynak": "tarla",
+  "sinif": 6,
+  "dosya": "tarla/tarla_mozaik_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_mozaik_2",
+  "kaynak": "tarla",
+  "sinif": 6,
+  "dosya": "tarla/tarla_mozaik_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_mozaik_3",
+  "kaynak": "tarla",
+  "sinif": 6,
+  "dosya": "tarla/tarla_mozaik_3.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_saglikli_1",
+  "kaynak": "tarla",
+  "sinif": 7,
+  "dosya": "tarla/tarla_saglikli_1.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_saglikli_2",
+  "kaynak": "tarla",
+  "sinif": 7,
+  "dosya": "tarla/tarla_saglikli_2.jpg",
+  "maske": null
+ },
+ {
+  "id": "tarla_saglikli_3",
+  "kaynak": "tarla",
+  "sinif": 7,
+  "dosya": "tarla/tarla_saglikli_3.jpg",
+  "maske": null
+ }
+]

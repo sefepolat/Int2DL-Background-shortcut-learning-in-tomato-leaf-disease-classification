@@ -29,8 +29,8 @@ All four configurations use an ImageNet-pretrained ResNet18 backbone (frozen `co
 
 1. **Baseline relies heavily on background cues:** M1 scores `98.97%` on `PV Orig`, but drops `43.0` points to `55.95%` on `PV LeafOnly` and keeps `0.723` ROC-AUC on silhouette-free background tiles. Its leaf focus sits below the center-Gaussian prior (`61.2%` vs. `61.8%`), deletion faithfulness is near zero (`−0.007`), and PlantDoc accuracy drops to `28.32%`.
 2. **CBAM alone does not resolve background shortcuts:** Even with zero-initialized spatial attention and a 10x learning rate, M3 stays at `55.56%` on `PV LeafOnly`, `36.27%` on `PV BgMasked`, and `0.729` ROC-AUC on `PV BgNoShape` (statistically tied with M1). Leaf Focus remains `61.1%`, deletion gain is negative across all 3 seeds (`−0.044 ± 0.023`), and PlantDoc accuracy is `27.33%`.
-3. **Organic background augmentation accounts for the main gains:** Pasting segmented leaves onto 22 organic DTD categories (with multi-scale off-center placement and occasional blur) raises `PV LeafOnly` to `94.37%`, pushes Leaf Focus `+12.4` points above the center-Gaussian prior (`74.2%`), and lifts Deletion Gain to `+0.144`. On PlantDoc, **M2** leads across every metric (`33.74%` Acc, `23.79%` Macro-F1, `0.739` ROC-AUC, `0.323` PR-AUC), though absolute field accuracy remains modest.
-4. **Adding CBAM provides no extra field gain over Bg-Aug alone:** In v3, M4's 3x3 spatial attention learns a leaf-shaped foreground mask (`raw [0.73, 0.99]`), resolving the left-to-right border ramp seen in v1/v2. Across 3 seeds, however, M4 (`33.11%` Acc / `22.87%` F1 / `0.720` AUC) trails M2 slightly, indicating that the out-of-domain improvements come from background augmentation rather than the attention block.
+3. **Organic background augmentation accounts for the main gains:** Pasting segmented leaves onto 22 organic DTD categories (with multi-scale off-center placement and occasional blur) raises `PV LeafOnly` to `94.37%`, pushes Leaf Focus `+12.4` points above the center-Gaussian prior (`74.2%`), and lifts Deletion Gain to `+0.144`. On PlantDoc, **M2** reaches `33.74%` Acc, `23.79%` Macro-F1, `0.739` ROC-AUC, and `0.323` PR-AUC, though absolute field accuracy remains modest.
+4. **Adding CBAM provides no extra field gain over Bg-Aug alone:** Switching to a zero-initialized 3x3 reflect-padded spatial conv removed the left-to-right border ramp seen in earlier runs, yet M4's spatial attention map remains nearly flat (`raw [0.73, 0.99]`) and its residual blend weight barely moves from initialization (`alpha = 0.496 ± 0.004`, initialized at `0.50`). Across 3 seeds, M4 (`33.11 ± 0.76%` Acc, `22.87 ± 1.37%` F1, `0.720 ± 0.010` AUC) matches M2 within seed-to-seed variance, indicating that the field improvements come from background augmentation rather than the attention block.
 
 ## Calibrated XAI & Grad-CAM
 
@@ -50,7 +50,8 @@ All four configurations use an ImageNet-pretrained ResNet18 backbone (frozen `co
 │   ├── xai_per_seed.csv                                    # Per-seed focus ratios & deletion AUCs
 │   ├── master_results_3seed_mean_std.csv                   # Combined 3-seed summary table
 │   ├── run_metadata.json                                   # Exact GPU, runtime, and leaf-area stats
-│   └── figures/                                            # 300 DPI figures (fig1 to fig8)
+│   ├── figures/                                            # 300 DPI figures (fig1 to fig8)
+│   └── uygulama/                                           # Local FastAPI demo (Yaprak Lab)
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -64,6 +65,18 @@ The notebook is self-contained and automatically downloads the 8 tomato classes 
 2. Select **Runtime -> Change runtime type -> T4 GPU** (standard RAM is sufficient; RAM cache uses ~730 MB).
 3. Run all cells in order. Training all **12 runs** (4 models × 3 seeds × 16 epochs) took **~51 minutes** on a Colab Tesla T4 (`run_metadata.json`) and saves checkpoints, CSVs, and figures to Google Drive (`MyDrive/DL_Project_ShortcutLearning_XAI/v3/`).
 4. The final cell launches an interactive **Gradio** demo comparing M1–M4 side by side under live background swaps, low light, motion blur, and background-only probes. With `SKIP_TRAIN_IF_EXISTS = True`, reloading from Drive skips training and opens the demo directly.
+
+## Local Demo (Yaprak Lab)
+
+For offline inspection or live presentations, `v3/uygulama/` provides a local FastAPI web app. It loads the trained `.pt` checkpoints (searched in `v3/uygulama/modeller/`, `v3/checkpoints/`, or `checkpoints/`) and reads the 3-seed CSV summaries from `v3/` to compare M1–M4 side by side under background swaps, leaf-only, background-only, and degraded-capture probes.
+
+```bash
+pip install -r requirements.txt
+cd v3/uygulama
+python app.py
+```
+
+The interface opens automatically at `http://127.0.0.1:8000` (pass `--seed 123` or `--seed 2024` to change the Grad-CAM visualization seed; default is `42`).
 
 ## References
 
